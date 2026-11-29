@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>新闻简报在线听</title>
+<style>
+  :root{
+    --bg:#f4f3f1;
+    --surface:#ffffff;
+    --surface-2:#eceae6;
+    --ink:#191614;
+    --ink-2:#55504a;
+    --ink-3:#8a8378;
+    --line:#ddd8d0;
+    --red:#b4231f;
+    --red-deep:#8f1a17;
+    --red-ink:#ffffff;
+    --red-soft:#fbeae9;
+    --hero-bg:#1d1a17;
+    --hero-ink:#f7f2ea;
+    --hero-sub:#b8aea1;
+    --teal:#0f766e;
+    --shadow:0 10px 34px rgba(25,22,20,.09);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121110;
+      --surface:#1e1c1a;
+      --surface-2:#2a2724;
+      --ink:#f4efe7;
+      --ink-2:#cfc7ba;
+      --ink-3:#9c9488;
+      --line:#37332f;
+      --red:#e5483f;
+      --red-deep:#c2332c;
+      --red-ink:#ffffff;
+      --red-soft:#3d1714;
+      --hero-bg:#262019;
+      --hero-ink:#f7f2ea;
+      --hero-sub:#b8aea1;
+      --teal:#2dd4bf;
+      --shadow:0 10px 34px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  button{cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 132px}
+
+  /* ---------- masthead ---------- */
+  .masthead{padding-top:18px}
+  .rule{height:5px;background:var(--red);border-radius:0 0 3px 3px}
+  .mast-row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding:16px 2px 14px;border-bottom:1px solid var(--line)}
+  .mast-title{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:900;font-size:30px;line-height:1.1;letter-spacing:.02em;margin:0}
+  .mast-title .dot{color:var(--red)}
+  .mast-sub{font-size:12.5px;color:var(--ink-3);margin-top:5px;letter-spacing:.14em}
+  .mast-date{text-align:right;flex:none}
+  .mast-date .md{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:700;font-size:21px;line-height:1.15}
+  .mast-date .wk{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+  .mast-date .yr{font-size:11.5px;color:var(--ink-3);letter-spacing:.08em}
+
+  /* ---------- hero player card ---------- */
+  .hero{
+    margin-top:18px;background:var(--hero-bg);color:var(--hero-ink);
+    border-radius:20px;padding:22px 22px 20px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--red)}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .hero-kicker{font-size:12px;letter-spacing:.22em;color:var(--hero-sub);font-weight:700}
+  .hero-live{font-size:11.5px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:4px 11px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:6px}
+  .hero-live i{width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero-date{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:900;font-size:clamp(34px,8.5vw,46px);line-height:1.12;margin:14px 0 2px}
+  .hero-date small{font-size:.52em;font-weight:700;color:var(--hero-sub);margin-left:8px;letter-spacing:.05em}
+  .hero-status{font-size:14.5px;color:var(--hero-sub);line-height:1.65;margin:6px 0 0;max-width:52ch}
+  .hero-status strong{color:var(--hero-ink)}
+  .hero-main{display:flex;align-items:center;gap:18px;margin-top:18px;flex-wrap:wrap}
+  .hero-play{
+    width:78px;height:78px;flex:none;border-radius:50%;border:0;
+    background:var(--red);color:#fff;display:grid;place-items:center;
+    box-shadow:0 10px 26px rgba(180,35,31,.45);
+    transition:transform .12s ease, background .15s ease;
+  }
+  .hero-play:active{transform:scale(.95)}
+  .hero-play:hover{background:var(--red-deep)}
+  .hero-play svg{width:34px;height:34px}
+  .hero-meta{min-width:180px;flex:1}
+  .hero-meta .t{font-size:16px;font-weight:700;line-height:1.45}
+  .hero-meta .s{font-size:13px;color:var(--hero-sub);margin-top:3px;line-height:1.6}
+  .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .hero-tags span{font-size:12px;color:var(--hero-ink);border:1px solid rgba(247,242,234,.28);border-radius:999px;padding:4px 11px}
+
+  /* ---------- generic card ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-top:16px}
+  .card-head{padding:16px 18px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .card-head h2{font-size:16px;margin:0;font-weight:700}
+  .card-head p{margin:4px 0 0;font-size:13px;color:var(--ink-3);line-height:1.55}
+  .stats{font-size:12px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .card-body{padding:14px 18px 18px}
+  label.field-label{display:block;font-size:13px;font-weight:600;margin:10px 0 6px;color:var(--ink)}
+  textarea{
+    width:100%;min-height:180px;resize:vertical;
+    border:1px solid var(--line);border-radius:12px;background:var(--bg);
+    color:var(--ink);padding:14px;font-size:15px;line-height:1.75;
+    font-family:Georgia, "Times New Roman", "Songti SC", serif;
+  }
+  textarea:focus, input[type="url"]:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+  input[type="url"]{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+    color:var(--ink);padding:12px 14px;font-size:14px;
+  }
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;min-height:40px;
+  }
+  .btn:hover{border-color:var(--ink-3)}
+  .btn-ghost{background:transparent}
+  .btn-dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* link direct-play card */
+  .linkplay{border-top:4px solid var(--red)}
+  .linkplay .card-head h2{font-size:17px}
+  .link-row{display:flex;gap:8px;flex-wrap:wrap}
+  .link-row input[type="url"]{flex:1 1 240px}
+  .btn-accent{background:var(--red);color:var(--red-ink);border-color:var(--red)}
+  .btn-accent:hover{border-color:var(--red-deep);background:var(--red-deep)}
+  .link-status{font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.6}
+  .link-status strong{color:var(--red)}
+
+  /* archive by date */
+  .arch-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+  .arch-item:first-child{border-top:0;padding-top:2px}
+  .arch-date{flex:none;width:58px;text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 2px}
+  .arch-date b{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:21px;line-height:1.1}
+  .arch-date span{font-size:11px;color:var(--ink-3)}
+  .arch-info{flex:1;min-width:0}
+  .arch-info .t{font-size:15px;font-weight:700}
+  .arch-info .s{font-size:12.5px;color:var(--ink-3);margin-top:1px;line-height:1.55}
+  .arch-play{flex:none;border:0;background:var(--red);color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;min-height:42px}
+  .arch-play:hover{background:var(--red-deep)}
+
+  /* tabs */
+  .tabs{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:18px 0 0}
+  .tab{flex:1;border:0;background:transparent;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink-2);padding:10px 8px;transition:.15s}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  .tab small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:1px}
+
+  /* transcript */
+  .transcript{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .transcript h3{font-size:13px;letter-spacing:.05em;color:var(--ink-3);margin:0 0 10px;font-weight:700}
+  .sentences{max-height:300px;overflow:auto;padding-right:4px}
+  .sent{
+    padding:8px 10px;border-radius:8px;font-size:15px;line-height:1.7;margin:2px 0;
+    font-family:Georgia, "Times New Roman", serif;color:var(--ink-2);cursor:pointer;
+  }
+  .sent:hover{background:var(--surface-2)}
+  .sent.active{background:var(--red-soft);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
+  .sent.done{color:var(--ink-3)}
+  .empty{font-size:14px;color:var(--ink-3);padding:16px 10px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+  audio{width:100%;margin-top:12px;height:48px}
+  .hint{font-size:13px;color:var(--ink-2);line-height:1.6;background:var(--surface-2);border-radius:10px;padding:10px 12px;margin-top:12px}
+  .hint strong{color:var(--ink)}
+
+  /* how to */
+  .how{margin-top:26px}
+  .how h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:900;font-size:21px;margin:0 0 4px}
+  .how .how-sub{font-size:13px;color:var(--ink-3);margin:0 0 14px}
+  .steps{display:grid;gap:10px}
+  @media(min-width:620px){.steps{grid-template-columns:1fr 1fr 1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .step b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:6px}
+  .step b i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+  .note{margin-top:16px;font-size:13px;color:var(--ink-3);line-height:1.7;border-left:3px solid var(--red);padding:8px 0 8px 12px}
+
+  /* sticky player */
+  .player{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:color-mix(in srgb, var(--surface) 93%, transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .player-inner{max-width:760px;margin:0 auto}
+  .progress{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progress-bar{height:100%;width:0%;background:var(--red);border-radius:999px;transition:width .25s}
+  .now{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-3);margin:6px 2px 8px}
+  .now .title{color:var(--ink-2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .play{
+    width:54px;height:54px;flex:none;border-radius:50%;border:0;
+    background:var(--red);color:#fff;display:grid;place-items:center;
+    box-shadow:0 6px 18px rgba(180,35,31,.3);
+  }
+  .play svg{width:26px;height:26px}
+  .ctl{
+    min-width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;padding:0 10px;white-space:nowrap;
+  }
+  .speeds{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:nowrap}
+  .speeds button{border:0;background:transparent;border-radius:999px;min-height:36px;padding:4px 8px;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .speeds button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  select.voice{max-width:150px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;padding:6px 8px;min-height:40px}
+  .hidden{display:none !important}
+  @media(max-width:560px){
+    .masthead{padding-top:10px}
+    .mast-row{padding:10px 2px 10px}
+    .mast-title{font-size:24px}
+    .mast-sub{margin-top:3px}
+    .mast-date .md{font-size:17px}
+    .hero{margin-top:12px;padding:15px 16px 14px;border-radius:16px}
+    .hero-date{font-size:30px;margin:8px 0 0}
+    .hero-status{display:none}
+    .hero-main{margin-top:12px;gap:12px}
+    .hero-play{width:62px;height:62px}
+    .hero-play svg{width:28px;height:28px}
+    .hero-tags{display:none}
+    select.voice{display:none}
+    .now .title{max-width:52vw}
+    .player{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+    .controls{gap:5px;flex-wrap:nowrap}
+    .play{width:46px;height:46px}
+    .ctl{min-width:38px;height:40px;padding:0 5px;font-size:11px}
+    .speeds{margin-left:auto}
+    .speeds button{padding:4px 5px;font-size:11px;min-height:34px}
+    .wrap{padding-bottom:140px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="rule"></div>
+    <div class="mast-row">
+      <div>
+        <h1 class="mast-title">每日新闻简报<span class="dot">。</span></h1>
+        <div class="mast-sub">英 语 简 报 · 在 线 收 听</div>
+      </div>
+      <div class="mast-date">
+        <div class="md" id="mastMd">—月—日</div>
+        <div class="wk" id="mastWk">星期—</div>
+        <div class="yr" id="mastYr">— 年</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO: open and play -->
+  <section class="hero" aria-label="今日简报播放">
+    <div class="hero-top">
+      <span class="hero-kicker">今 日 简 报</span>
+      <span class="hero-live"><i></i>在线播放 · 无需下载</span>
+    </div>
+    <div class="hero-date"><span id="heroDate">—月—日</span><small id="heroWk">星期—</small></div>
+    <p class="hero-status" id="heroStatus">打开就能听：<strong>点下面的大红按钮，直接播放最新一期（11月29日）简报</strong>。往期在下方「简报存档」里按日期排好；没有音频时，下方文字朗读会逐句高亮跟读。</p>
+    <div class="hero-main">
+      <button class="hero-play" id="heroPlay" type="button" aria-label="播放今日简报">
+        <svg id="heroIconPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+        <svg id="heroIconPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="hidden"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <div class="hero-meta">
+        <div class="t" id="heroTitle">最新一期（11月29日）已备好，点一下就开播</div>
+        <div class="s" id="heroMeta">英文音频版 · 在线播放 · 可暂停、调语速、锁屏继续听</div>
+      </div>
+    </div>
+    <div class="hero-tags">
+      <span>不下载文件</span><span>逐句高亮</span><span>点句跟读</span><span>0.85×–1.25× 变速</span>
+    </div>
+  </section>
+
+  <!-- ARCHIVE BY DATE -->
+  <section class="card" aria-label="简报存档">
+    <div class="card-head">
+      <div>
+        <h2>简报存档 · 按日期</h2>
+        <p>按日期排列，点播放键直接听，不用复制链接、不用下载。</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="arch-item">
+        <div class="arch-date"><b>29</b><span>11月 · 周日</span></div>
+        <div class="arch-info">
+          <div class="t">11月29日新闻简报</div>
+          <div class="s">英文音频版 · 在线流式播放</div>
+        </div>
+        <button class="arch-play" id="archPlay0" type="button" aria-label="播放11月29日简报">▶ 播放</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINK DIRECT PLAY -->
+  <section class="card linkplay" aria-label="音频链接直接播放">
+    <div class="card-head">
+      <div>
+        <h2>有音频链接？粘贴进来直接播</h2>
+        <p>粘贴 mp3 / m4a 链接，一粘贴就自动载入，在线流式播放，不下载到手机。</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <label class="field-label" for="heroUrl">简报音频链接</label>
+      <div class="link-row">
+        <input type="url" id="heroUrl" placeholder="粘贴音频链接 https://…/briefing.mp3" inputmode="url" autocomplete="off" />
+        <button class="btn btn-accent" id="btnPastePlay" type="button">粘贴并播放</button>
+        <button class="btn" id="btnHeroPlay" type="button">▶ 直接播放</button>
+      </div>
+      <div class="link-status" id="linkStatus">还没有链接？在聊天里长按简报音频 / 链接选「复制链接」，再回到这里点「粘贴并播放」。带链接打开本页（链接里含音频地址）时也会自动载入，只需点一次播放。</div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="播放方式">
+    <button class="tab" role="tab" id="tab-audio" aria-selected="false" aria-controls="panel-audio">音频链接<small>与上方同一个播放器 · 在线播</small></button>
+    <button class="tab" role="tab" id="tab-text" aria-selected="true" aria-controls="panel-text">文字朗读<small>没有链接时 · 粘贴简报文字</small></button>
+  </div>
+
+  <!-- TEXT MODE -->
+  <section class="card" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+    <div class="card-head">
+      <div>
+        <h2>文字朗读 · 试听示例，可替换</h2>
+        <p>下方已预置一段试听简报，打开就能播。每天把新简报全文替换进来即可，播放时逐句高亮，点任意一句可从那里开始听。</p>
+      </div>
+      <span class="stats" id="stats">0 词 · 约 0 分钟</span>
+    </div>
+    <div class="card-body">
+      <label class="field-label" for="inputText">简报内容（可直接播放，也可替换成今天的新简报）</label>
+      <div class="row-actions" style="margin:0 0 10px">
+        <button class="btn" id="btnSample" type="button">恢复试听简报</button>
+        <button class="btn btn-ghost" id="btnClear" type="button">清空，粘贴今天的简报</button>
+      </div>
+      <textarea id="inputText" placeholder="在这里粘贴今天的新闻简报英文全文……">Good morning, and welcome to your online news briefing. You no longer need to download an audio file to listen. This page is ready the moment you open it, so just press the big play button below and the briefing will start reading aloud. While it plays, each sentence is highlighted in order, so you can follow the text, check new words, and practise listening at the same time. If one sentence is too fast, tap it to hear it again, or slow the speed down to zero point eight five. If you are in a hurry, speed it up a little and still catch every key point. You can pause at any time, lock your phone, and continue listening on your way to school, during breakfast, or before you go to sleep. Every day, when the new briefing arrives, simply replace this text with the full English briefing for that day, press play once, and listen online with no download and no extra steps. That is all you need to do. Now try it: press play, listen to the end, and notice how much easier it is than finding and downloading a file.</textarea>
+
+      <div class="transcript">
+        <h3>逐句稿 · 点击句子跳转</h3>
+        <div class="sentences" id="sentList">
+          <div class="empty" id="emptyHint">粘贴文字后，这里会按句拆好。<br>播放时当前句会自动高亮，方便你跟读、查词。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIO URL MODE -->
+  <section class="card hidden" id="panel-audio" role="tabpanel" aria-labelledby="tab-audio">
+    <div class="card-head">
+      <div>
+        <h2>音频链接在线播</h2>
+        <p>和页面上方是同一个播放器：在这里粘贴链接同样直接在线播放，不下载到手机。粘贴后自动载入，点下方大播放键或这里的按钮即可。</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <label class="field-label" for="audioUrl">音频地址（mp3 / m4a）</label>
+      <input type="url" id="audioUrl" placeholder="https://…/briefing.mp3" inputmode="url" autocomplete="off" />
+      <div class="row-actions">
+        <button class="btn btn-dark" id="btnLoadAudio" type="button">载入并播放</button>
+      </div>
+      <audio id="audioEl" controls preload="none" playsinline></audio>
+      <div class="hint"><strong>怎么拿到链接？</strong> 在聊天里长按音频文件 / 链接，选择「复制链接」后粘贴到这里。如果对方发的是文件而不是链接，就用左边的「文字朗读」—— 把简报文字粘贴进来听，效果一样，还能逐句跟读。</div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>以后每天这样听</h2>
+    <p class="how-sub">三步，十秒钟开始听，全程不用下载任何文件。</p>
+    <div class="steps">
+      <div class="step"><b><i>1</i>先看存档</b><p>「简报存档」里按日期排好了，点条目右侧的播放键就直接听，不用复制任何链接。</p></div>
+      <div class="step"><b><i>2</i>有新链接就粘贴</b><p>收到新的简报链接时，回到本页上方点「粘贴并播放」—— 链接一进来就在线播放，不下载文件。</p></div>
+      <div class="step"><b><i>3</i>没链接就读文字</b><p>只有文字版简报时，把英文全文粘进「文字朗读」，逐句朗读还能点句跟读。洗漱、吃饭、路上都能听。</p></div>
+    </div>
+    <p class="note">说明：文字朗读用的是你手机 / 电脑自带的朗读声音，不需要下载任何文件，也不会把文字上传到别处。声音列表里如果有英文声音，优先选英文声音，读英语会更自然；语速建议先用 0.95×，听熟了再加快。</p>
+  </section>
+</div>
+
+<!-- STICKY PLAYER -->
+<div class="player" aria-label="播放器">
+  <div class="player-inner">
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="now">
+      <span class="title" id="nowTitle">已就绪 · 点播放直接听，无需下载</span>
+      <span id="nowTime">0 / 0 句</span>
+    </div>
+    <div class="controls">
+      <button class="play" id="btnPlay" type="button" aria-label="播放或暂停">
+        <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+        <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="hidden"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <button class="ctl" id="btnPrev" type="button" aria-label="上一句">⏮ 上句</button>
+      <button class="ctl" id="btnNext" type="button" aria-label="下一句">下句 ⏭</button>
+      <button class="ctl" id="btnStop" type="button" aria-label="停止">停止</button>
+      <select class="voice" id="voiceSel" aria-label="选择朗读声音"></select>
+      <div class="speeds" role="group" aria-label="语速">
+        <button type="button" data-rate="0.85">0.85×</button>
+        <button type="button" data-rate="0.95" aria-pressed="true">0.95×</button>
+        <button type="button" data-rate="1.1">1.1×</button>
+        <button type="button" data-rate="1.25">1.25×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  // date — masthead + hero, filled on every open
+  try{
+    var d = new Date();
+    var wk = ["周日","周一","周二","周三","周四","周五","周六"][d.getDay()];
+    var wkFull = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][d.getDay()];
+    var md = (d.getMonth()+1)+"月"+d.getDate()+"日";
+    $("mastMd").textContent = md;
+    $("mastWk").textContent = wkFull;
+    $("mastYr").textContent = d.getFullYear()+" 年";
+    $("heroDate").textContent = md;
+    $("heroWk").textContent = wk;
+  }catch(e){}
+
+  // tabs
+  var tabText=$("tab-text"), tabAudio=$("tab-audio"), panelText=$("panel-text"), panelAudio=$("panel-audio");
+  var mode="text";
+  function setMode(m){
+    mode=m;
+    tabText.setAttribute("aria-selected", m==="text"?"true":"false");
+    tabAudio.setAttribute("aria-selected", m==="audio"?"true":"false");
+    panelText.classList.toggle("hidden", m!=="text");
+    panelAudio.classList.toggle("hidden", m!=="audio");
+    if(m==="audio"){ stopTTS(); }
+    else { var a=$("audioEl"); if(a && !a.paused) a.pause(); }
+    updatePlayIcon();
+  }
+  tabText.addEventListener("click", function(){ setMode("text"); });
+  tabAudio.addEventListener("click", function(){ setMode("audio"); });
+
+  // ---------- TTS ----------
+  var synth = window.speechSynthesis || null;
+  var sentences = [];
+  var idx = 0;
+  var playing = false;
+  var rate = 0.95;
+  var voices = [];
+
+  function splitSentences(text){
+    var clean = (text||"").replace(/\s+/g," ").trim();
+    if(!clean) return [];
+    var parts = clean.match(/[^.!?。！？]+[.!?。！？]+["'”’)]*\s*|[^.!?。！？]+$/g) || [clean];
+    return parts.map(function(s){return s.trim();}).filter(Boolean);
+  }
+  function wordCount(text){
+    var m=(text||"").trim().match(/[A-Za-z]+(?:'[A-Za-z]+)?/g);
+    var en=m?m.length:0;
+    var cn=((text||"").match(/[\u4e00-\u9fff]/g)||[]).length;
+    return {en:en, cn:cn, total:en+cn};
+  }
+  function renderSentences(){
+    var list=$("sentList");
+    list.innerHTML="";
+    if(!sentences.length){
+      list.innerHTML='<div class="empty">粘贴文字后，这里会按句拆好。<br>播放时当前句会自动高亮，方便你跟读、查词。</div>';
+    } else {
+      sentences.forEach(function(s,i){
+        var div=document.createElement("div");
+        div.className="sent"+(i===idx && playing?" active":"")+(i<idx?" done":"");
+        div.textContent=s;
+        div.setAttribute("role","button");
+        div.setAttribute("tabindex","0");
+        div.addEventListener("click", function(){ playFrom(i); });
+        div.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); playFrom(i);} });
+        list.appendChild(div);
+      });
+    }
+    var wc=wordCount($("inputText").value);
+    var mins = wc.en? (wc.en/(140*rate)).toFixed(1) : (wc.cn? (wc.cn/(220*rate)).toFixed(1):"0");
+    $("stats").textContent = (wc.en? wc.en+" 词" : wc.cn+" 字") + " · 约 "+mins+" 分钟 · "+sentences.length+" 句";
+    if(mode==="text"){
+      if(pendingUrl){
+        $("nowTime").textContent="音频待播放";
+        $("progressBar").style.width="0%";
+      } else {
+        $("nowTime").textContent = sentences.length? ((Math.min(idx+ (playing?1:0), sentences.length))+" / "+sentences.length+" 句") : "0 / 0 句";
+        $("progressBar").style.width = sentences.length? ((idx/sentences.length)*100)+"%" : "0%";
+        $("heroMeta").textContent = "英文朗读 · "+(wc.en? wc.en+" 词 · 约 "+mins+" 分钟 · " : "")+"可调语速 · 锁屏也能继续听";
+      }
+    }
+  }
+  function refreshFromInput(){
+    sentences = splitSentences($("inputText").value);
+    if(idx>=sentences.length) idx=0;
+    renderSentences();
+  }
+  $("inputText").addEventListener("input", function(){ if(!playing) refreshFromInput(); });
+
+  function loadVoices(){
+    if(!synth) return;
+    voices = synth.getVoices()||[];
+    var sel=$("voiceSel");
+    sel.innerHTML="";
+    if(!voices.length){ sel.innerHTML='<option>默认声音</option>'; return; }
+    var sorted = voices.slice().sort(function(a,b){
+      function score(v){ var s=0; if(/^en/i.test(v.lang)) s+=3; if(/aria/i.test(v.name)) s+=5; if(/en[-_]US/i.test(v.lang)) s+=1; return -s; }
+      return score(a)-score(b);
+    });
+    sorted.forEach(function(v,i){
+      var o=document.createElement("option");
+      o.value=v.name+"||"+v.lang;
+      o.textContent=(/^en/i.test(v.lang)?"EN · ":"")+v.name;
+      sel.appendChild(o);
+    });
+  }
+  if(synth){ loadVoices(); if(typeof synth.onvoiceschanged!=="undefined") synth.onvoiceschanged=loadVoices; }
+
+  function pickVoice(){
+    if(!voices.length) return null;
+    var sel=$("voiceSel");
+    if(sel && sel.value){
+      var parts=sel.value.split("||");
+      for(var i=0;i<voices.length;i++){ if(voices[i].name===parts[0] && voices[i].lang===parts[1]) return voices[i]; }
+    }
+    for(var j=0;j<voices.length;j++){ if(/aria/i.test(voices[j].name)) return voices[j]; }
+    for(var k=0;k<voices.length;k++){ if(/^en/i.test(voices[k].lang)) return voices[k]; }
+    return voices[0];
+  }
+  function isPlayingNow(){
+    return mode==="audio" ? !$("audioEl").paused && !$("audioEl").ended : playing;
+  }
+  function updatePlayIcon(){
+    var isPlaying = isPlayingNow();
+    $("iconPlay").classList.toggle("hidden", !!isPlaying);
+    $("iconPause").classList.toggle("hidden", !isPlaying);
+    $("heroIconPlay").classList.toggle("hidden", !!isPlaying);
+    $("heroIconPause").classList.toggle("hidden", !isPlaying);
+    $("btnPlay").setAttribute("aria-label", isPlaying?"暂停":"播放");
+    $("heroPlay").setAttribute("aria-label", isPlaying?"暂停":"播放今日简报");
+  }
+  function speakCurrent(){
+    if(!synth){ $("nowTitle").textContent="这台设备不支持文字朗读，请改用「音频链接」方式"; return; }
+    if(idx>=sentences.length){ stopTTS(); $("nowTitle").textContent="已听完 · 点播放可重听"; return; }
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(sentences[idx]);
+    var v = pickVoice();
+    if(v){ u.voice=v; u.lang=v.lang; } else { u.lang="en-US"; }
+    u.rate=rate; u.pitch=1;
+    u.onstart=function(){ playing=true; renderSentences(); highlightActive(); updatePlayIcon(); $("nowTitle").textContent="正在朗读 · 第 "+(idx+1)+" 句"; $("heroTitle").textContent="正在朗读 · 第 "+(idx+1)+" / "+sentences.length+" 句"; };
+    u.onend=function(){
+      if(!playing) return;
+      idx++;
+      if(idx<sentences.length){ speakCurrent(); }
+      else { playing=false; idx=0; renderSentences(); updatePlayIcon(); $("nowTitle").textContent="已听完 · 点播放可重听"; $("heroTitle").textContent="已听完 · 点大按钮可重听"; $("progressBar").style.width="100%"; }
+    };
+    u.onerror=function(){};
+    synth.speak(u);
+  }
+  function highlightActive(){
+    var els=document.querySelectorAll(".sent");
+    els.forEach(function(el,i){ el.classList.toggle("active", i===idx); el.classList.toggle("done", i<idx); });
+    var active=document.querySelector(".sent.active");
+    if(active) active.scrollIntoView({block:"nearest", behavior:"smooth"});
+    $("nowTime").textContent=(idx+1)+" / "+sentences.length+" 句";
+    $("progressBar").style.width=((idx/Math.max(sentences.length,1))*100)+"%";
+  }
+  function playFrom(i){
+    if(mode!=="text") return;
+    refreshIfNeeded();
+    idx=Math.max(0, Math.min(i, sentences.length-1));
+    playing=true;
+    speakCurrent();
+  }
+  function refreshIfNeeded(){
+    var fresh=splitSentences($("inputText").value);
+    if(fresh.join(" ")!==sentences.join(" ")){ sentences=fresh; }
+  }
+  function stopTTS(){
+    playing=false;
+    if(synth) synth.cancel();
+    renderSentences(); updatePlayIcon();
+    if(mode==="text") $("nowTitle").textContent= sentences.length? "已停止 · 点播放继续" : "已就绪 · 点播放直接听";
+  }
+
+  function togglePlay(){
+    if(pendingUrl){ var pu=pendingUrl; pendingUrl=""; loadAudioUrl(pu, true, null); return; }
+    if(mode==="audio"){
+      var a=$("audioEl");
+      if(!a.src){ $("audioUrl").focus(); $("nowTitle").textContent="先粘贴音频链接，再点「载入并播放」"; return; }
+      if(a.paused) a.play(); else a.pause();
+      return;
+    }
+    if(playing){
+      playing=false;
+      if(synth) synth.cancel();
+      updatePlayIcon(); renderSentences();
+      $("nowTitle").textContent="已暂停 · 在第 "+(idx+1)+" 句，点播放继续";
+      $("heroTitle").textContent="已暂停 · 在第 "+(idx+1)+" 句，点大按钮继续";
+      return;
+    }
+    refreshIfNeeded();
+    if(!sentences.length){ $("inputText").focus(); $("nowTitle").textContent="先把简报文字粘贴进来，再按播放"; return; }
+    playing=true;
+    speakCurrent();
+  }
+  $("btnPlay").addEventListener("click", togglePlay);
+  $("heroPlay").addEventListener("click", togglePlay);
+  $("btnStop").addEventListener("click", function(){
+    if(mode==="audio"){ var a=$("audioEl"); a.pause(); a.currentTime=0; updatePlayIcon(); return; }
+    idx=0; stopTTS();
+    $("heroTitle").textContent="最新一期（11月29日）已备好，点一下就开播";
+  });
+  $("btnPrev").addEventListener("click", function(){
+    if(mode==="audio"){ var a=$("audioEl"); a.currentTime=Math.max(0,a.currentTime-15); return; }
+    if(idx>0) playFrom(idx-1);
+  });
+  $("btnNext").addEventListener("click", function(){
+    if(mode==="audio"){ var a=$("audioEl"); a.currentTime=Math.min(a.duration||0,a.currentTime+15); return; }
+    if(idx<sentences.length-1) playFrom(idx+1);
+  });
+  document.querySelectorAll(".speeds button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".speeds button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      rate=parseFloat(b.getAttribute("data-rate"))||0.95;
+      $("audioEl").playbackRate=rate;
+      refreshFromInput();
+      if(playing && mode==="text"){ speakCurrent(); }
+    });
+  });
+  $("voiceSel").addEventListener("change", function(){ if(playing && mode==="text") speakCurrent(); });
+
+  $("btnSample").addEventListener("click", function(){
+    $("inputText").value="Good morning, and welcome to your online news briefing. You no longer need to download an audio file to listen. This page is ready the moment you open it, so just press the big play button below and the briefing will start reading aloud. While it plays, each sentence is highlighted in order, so you can follow the text, check new words, and practise listening at the same time. If one sentence is too fast, tap it to hear it again, or slow the speed down to zero point eight five. If you are in a hurry, speed it up a little and still catch every key point. You can pause at any time, lock your phone, and continue listening on your way to school, during breakfast, or before you go to sleep. Every day, when the new briefing arrives, simply replace this text with the full English briefing for that day, press play once, and listen online with no download and no extra steps. That is all you need to do. Now try it: press play, listen to the end, and notice how much easier it is than finding and downloading a file.";
+    idx=0; refreshFromInput();
+    $("nowTitle").textContent="试听简报已恢复 · 点下方播放";
+    $("heroTitle").textContent="试听简报已恢复 · 点大按钮开播";
+  });
+  $("btnClear").addEventListener("click", function(){ stopTTS(); idx=0; $("inputText").value=""; refreshFromInput(); });
+
+  // ---------- AUDIO URL : paste a link, it plays in-page, no download ----------
+  var audioEl=$("audioEl");
+  var heroUrl=$("heroUrl"), linkStatus=$("linkStatus");
+  // Built-in archive: the Nov 29 briefing audio (cloud link, streams in-page).
+  // The big play buttons load it on first tap — no autoplay attempt on open.
+  var pendingUrl="news-briefing-2026-11-29.mp3";
+  function setLinkStatus(html){ if(linkStatus) linkStatus.innerHTML=html; }
+  function syncUrlInputs(srcEl, val){
+    if(srcEl!==heroUrl) heroUrl.value=val;
+    if(srcEl!==$("audioUrl")) $("audioUrl").value=val;
+  }
+  function loadAudioUrl(url, autoplay, srcEl){
+    url=(url||"").trim();
+    if(!url) return false;
+    pendingUrl="";
+    syncUrlInputs(srcEl, url);
+    if(mode!=="audio") setMode("audio");
+    var same = audioEl.src===url;
+    if(!same){ audioEl.src=url; audioEl.playbackRate=rate; audioEl.load(); }
+    setLinkStatus("<strong>链接已载入</strong> · 正在线播放，不会下载到手机。点大播放键或「直接播放」即可听。");
+    $("nowTitle").textContent="音频链接已就绪 · 点播放直接听";
+    $("heroTitle").textContent="今日音频已载入 · 点大按钮直接播";
+    $("heroMeta").textContent="音频链接在线播放 · 可暂停、拖动进度、调语速";
+    if(autoplay){
+      var p=audioEl.play();
+      if(p && p.catch) p.catch(function(){
+        setLinkStatus("<strong>链接已载入</strong> · 浏览器拦了一次自动播放，再点一次「直接播放」或大播放键就开始。");
+      });
+    }
+    return true;
+  }
+  $("archPlay0").addEventListener("click", function(){
+    if(audioEl.src && !audioEl.paused){ audioEl.pause(); return; }
+    if(audioEl.src && audioEl.paused){ if(mode!=="audio") setMode("audio"); audioEl.play().catch(function(){}); return; }
+    var pu=pendingUrl; pendingUrl=""; loadAudioUrl(pu, true, null);
+  });
+  $("btnLoadAudio").addEventListener("click", function(){
+    var url=($("audioUrl").value||"").trim();
+    if(!url){ $("audioUrl").focus(); return; }
+    loadAudioUrl(url, true, $("audioUrl"));
+  });
+  $("btnHeroPlay").addEventListener("click", function(){
+    var url=(heroUrl.value||"").trim();
+    if(!url){ heroUrl.focus(); setLinkStatus("先把简报音频链接粘贴到上面的框里，再点播放。"); return; }
+    if(audioEl.src && audioEl.src===url && audioEl.paused){ if(mode!=="audio") setMode("audio"); audioEl.play().catch(function(){}); return; }
+    if(audioEl.src && audioEl.src===url && !audioEl.paused){ audioEl.pause(); return; }
+    loadAudioUrl(url, true, heroUrl);
+  });
+  $("btnPastePlay").addEventListener("click", function(){
+    function fallback(){ heroUrl.focus(); setLinkStatus("没读到剪贴板（浏览器权限限制）—— 长按输入框选「粘贴」，链接一进来就会自动播放。"); }
+    if(navigator.clipboard && navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(t){
+        t=(t||"").trim();
+        if(t && /^https?:\/\//i.test(t)){ loadAudioUrl(t, true, heroUrl); }
+        else if(t){ heroUrl.value=t; fallback(); }
+        else fallback();
+      }).catch(fallback);
+    } else fallback();
+  });
+  [heroUrl, $("audioUrl")].forEach(function(inp){
+    inp.addEventListener("paste", function(){
+      var el=inp;
+      setTimeout(function(){ loadAudioUrl(el.value, true, el); }, 60);
+    });
+    var deb=null;
+    inp.addEventListener("input", function(){
+      syncUrlInputs(inp, inp.value);
+      if(deb) clearTimeout(deb);
+      deb=setTimeout(function(){
+        var v=(inp.value||"").trim();
+        if(/^https?:\/\/.+/i.test(v) && audioEl.src!==v) loadAudioUrl(v, false, inp);
+      }, 700);
+    });
+  });
+  audioEl.addEventListener("playing", function(){ setLinkStatus("<strong>正在播放</strong> · 在线流式播放中，没有下载文件。可暂停、拖动进度、调语速，锁屏也能继续听。"); $("btnHeroPlay").textContent="⏸ 暂停"; $("heroTitle").textContent="正在播放今日音频"; });
+  audioEl.addEventListener("pause", function(){ $("btnHeroPlay").textContent="▶ 直接播放"; updatePlayIcon(); if(audioEl.src && !audioEl.ended) $("heroTitle").textContent="已暂停 · 点大按钮继续"; });
+  audioEl.addEventListener("play", function(){ $("nowTitle").textContent="音频链接 · 正在播放"; updatePlayIcon(); });
+  audioEl.addEventListener("ended", function(){ updatePlayIcon(); $("nowTitle").textContent="音频已播完"; $("heroTitle").textContent="今日音频已播完 · 点大按钮重听"; });
+  audioEl.addEventListener("timeupdate", function(){
+    if(mode!=="audio") return;
+    if(audioEl.duration){ $("progressBar").style.width=((audioEl.currentTime/audioEl.duration)*100)+"%";
+      function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+      $("nowTime").textContent=fmt(audioEl.currentTime)+" / "+fmt(audioEl.duration);
+    }
+  });
+  audioEl.addEventListener("error", function(){
+    if(audioEl.src) $("nowTitle").textContent="这个链接打不开，请检查地址，或改用「文字朗读」";
+  });
+
+  // Media Session (lock screen title + controls)
+  if("mediaSession" in navigator){
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({ title:"新闻简报在线听", artist:"每日新闻简报" });
+      navigator.mediaSession.setActionHandler("play", function(){ if(mode==="audio") audioEl.play().catch(function(){}); });
+      navigator.mediaSession.setActionHandler("pause", function(){ if(mode==="audio") audioEl.pause(); });
+      navigator.mediaSession.setActionHandler("seekbackward", function(){ if(mode==="audio") audioEl.currentTime=Math.max(0,audioEl.currentTime-15); });
+      navigator.mediaSession.setActionHandler("seekforward", function(){ if(mode==="audio") audioEl.currentTime=Math.min(audioEl.duration||0,audioEl.currentTime+15); });
+    }catch(e){}
+  }
+  // Deep link: opening this page with ?audio=<url> (or ?src= / #audio=) pre-loads
+  // that briefing so a single tap on play starts it — no download, no pasting.
+  (function(){
+    var deep="";
+    try{
+      var q=new URLSearchParams(window.location.search);
+      deep=q.get("audio")||q.get("src")||"";
+      if(!deep && window.location.hash){
+        var h=new URLSearchParams(window.location.hash.replace(/^#\/?/,""));
+        deep=h.get("audio")||h.get("src")||"";
+      }
+    }catch(e){}
+    if(deep && /^https?:\/\//i.test(deep)){
+      loadAudioUrl(deep, false, null);
+      setLinkStatus("<strong>已从打开的链接自动载入简报音频</strong> · 点大播放键直接听，全程在线播放、不下载。");
+      $("nowTitle").textContent="链接里的简报已就绪 · 点播放直接听";
+    }
+  })();
+  refreshFromInput();
+  updatePlayIcon();
+})();
+</script>
+</body>
+</html>
