@@ -173,6 +173,7 @@
   .empty{font-size:14px;color:var(--ink-3);padding:16px 10px;text-align:center;border:1px dashed var(--line);border-radius:12px}
   audio{width:100%;margin-top:12px;height:48px}
   .hint{font-size:13px;color:var(--ink-2);line-height:1.6;background:var(--surface-2);border-radius:10px;padding:10px 12px;margin-top:12px}
+  .hint.warn{border:1px solid var(--red);background:var(--red-soft);color:var(--ink)}
   .hint strong{color:var(--ink)}
 
   /* how to */
@@ -214,6 +215,9 @@
   .speeds{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:nowrap}
   .speeds button{border:0;background:transparent;border-radius:999px;min-height:36px;padding:4px 8px;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
   .speeds button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .pitches{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:nowrap}
+  .pitches button{border:0;background:transparent;border-radius:999px;min-height:36px;padding:4px 8px;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .pitches button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
   select.voice{max-width:150px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;padding:6px 8px;min-height:40px}
   .hidden{display:none !important}
   @media(max-width:560px){
@@ -229,14 +233,14 @@
     .hero-play{width:62px;height:62px}
     .hero-play svg{width:28px;height:28px}
     .hero-tags{display:none}
-    select.voice{display:none}
     .now .title{max-width:52vw}
     .player{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-    .controls{gap:5px;flex-wrap:nowrap}
+    .controls{gap:5px;flex-wrap:wrap}
     .play{width:46px;height:46px}
     .ctl{min-width:38px;height:40px;padding:0 5px;font-size:11px}
     .speeds{margin-left:auto}
-    .speeds button{padding:4px 5px;font-size:11px;min-height:34px}
+    select.voice{max-width:none;flex:1 1 140px}
+    .speeds button,.pitches button{padding:4px 5px;font-size:11px;min-height:34px}
     .wrap{padding-bottom:140px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -270,58 +274,19 @@
       <span class="hero-live"><i></i>在线播放 · 无需下载</span>
     </div>
     <div class="hero-date"><span id="heroDate">—月—日</span><small id="heroWk">星期—</small></div>
-    <p class="hero-status" id="heroStatus">打开就能听：<strong>点下面的大红按钮，直接播放最新一期（11月29日）简报</strong>。往期在下方「简报存档」里按日期排好；没有音频时，下方文字朗读会逐句高亮跟读。</p>
+    <p class="hero-status" id="heroStatus">打开就能听：<strong>点下面的大红按钮，直接播放最新一期（11月29日晚间）简报</strong>。文字朗读就在下面，打开就能逐句高亮跟读；往期在下方「简报存档」里按日期排好。</p>
     <div class="hero-main">
       <button class="hero-play" id="heroPlay" type="button" aria-label="播放今日简报">
         <svg id="heroIconPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
         <svg id="heroIconPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="hidden"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
       </button>
       <div class="hero-meta">
-        <div class="t" id="heroTitle">最新一期（11月29日）已备好，点一下就开播</div>
+        <div class="t" id="heroTitle">最新一期（11月29日晚间）已备好，点一下就开播</div>
         <div class="s" id="heroMeta">英文音频版 · 在线播放 · 可暂停、调语速、锁屏继续听</div>
       </div>
     </div>
     <div class="hero-tags">
       <span>不下载文件</span><span>逐句高亮</span><span>点句跟读</span><span>0.85×–1.25× 变速</span>
-    </div>
-  </section>
-
-  <!-- ARCHIVE BY DATE -->
-  <section class="card" aria-label="简报存档">
-    <div class="card-head">
-      <div>
-        <h2>简报存档 · 按日期</h2>
-        <p>按日期排列，点播放键直接听，不用复制链接、不用下载。</p>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="arch-item">
-        <div class="arch-date"><b>29</b><span>11月 · 周日</span></div>
-        <div class="arch-info">
-          <div class="t">11月29日新闻简报</div>
-          <div class="s">英文音频版 · 在线流式播放</div>
-        </div>
-        <button class="arch-play" id="archPlay0" type="button" aria-label="播放11月29日简报">▶ 播放</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- LINK DIRECT PLAY -->
-  <section class="card linkplay" aria-label="音频链接直接播放">
-    <div class="card-head">
-      <div>
-        <h2>有音频链接？粘贴进来直接播</h2>
-        <p>粘贴 mp3 / m4a 链接，一粘贴就自动载入，在线流式播放，不下载到手机。</p>
-      </div>
-    </div>
-    <div class="card-body">
-      <label class="field-label" for="heroUrl">简报音频链接</label>
-      <div class="link-row">
-        <input type="url" id="heroUrl" placeholder="粘贴音频链接 https://…/briefing.mp3" inputmode="url" autocomplete="off" />
-        <button class="btn btn-accent" id="btnPastePlay" type="button">粘贴并播放</button>
-        <button class="btn" id="btnHeroPlay" type="button">▶ 直接播放</button>
-      </div>
-      <div class="link-status" id="linkStatus">还没有链接？在聊天里长按简报音频 / 链接选「复制链接」，再回到这里点「粘贴并播放」。带链接打开本页（链接里含音频地址）时也会自动载入，只需点一次播放。</div>
     </div>
   </section>
 
@@ -341,6 +306,7 @@
     </div>
     <div class="card-body">
       <label class="field-label" for="inputText">简报内容（可直接播放，也可替换成今天的新简报）</label>
+      <div class="hint" id="voiceNote">正在检测本机朗读声音……</div>
       <div class="row-actions" style="margin:0 0 10px">
         <button class="btn" id="btnSample" type="button">恢复试听简报</button>
         <button class="btn btn-ghost" id="btnClear" type="button">清空，粘贴今天的简报</button>
@@ -375,6 +341,53 @@
     </div>
   </section>
 
+  <!-- ARCHIVE BY DATE -->
+  <section class="card" aria-label="简报存档">
+    <div class="card-head">
+      <div>
+        <h2>简报存档 · 按日期</h2>
+        <p>按日期排列，点播放键直接听，不用复制链接、不用下载。</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="arch-item">
+        <div class="arch-date"><b>29</b><span>11月 · 周日</span></div>
+        <div class="arch-info">
+          <div class="t">11月29日晚间新闻简报</div>
+          <div class="s">英文音频版 · 在线流式播放 · 14 条</div>
+        </div>
+        <button class="arch-play" id="archPlay0" type="button" aria-label="播放11月29日晚间简报">▶ 播放</button>
+      </div>
+      <div class="arch-item">
+        <div class="arch-date"><b>29</b><span>11月 · 周日</span></div>
+        <div class="arch-info">
+          <div class="t">11月29日早间新闻简报</div>
+          <div class="s">英文音频版 · 在线流式播放 · 12 条</div>
+        </div>
+        <button class="arch-play" id="archPlay1" type="button" aria-label="播放11月29日早间简报">▶ 播放</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINK DIRECT PLAY -->
+  <section class="card linkplay" aria-label="音频链接直接播放">
+    <div class="card-head">
+      <div>
+        <h2>有音频链接？粘贴进来直接播</h2>
+        <p>粘贴 mp3 / m4a 链接，一粘贴就自动载入，在线流式播放，不下载到手机。</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <label class="field-label" for="heroUrl">简报音频链接</label>
+      <div class="link-row">
+        <input type="url" id="heroUrl" placeholder="粘贴音频链接 https://…/briefing.mp3" inputmode="url" autocomplete="off" />
+        <button class="btn btn-accent" id="btnPastePlay" type="button">粘贴并播放</button>
+        <button class="btn" id="btnHeroPlay" type="button">▶ 直接播放</button>
+      </div>
+      <div class="link-status" id="linkStatus">还没有链接？在聊天里长按简报音频 / 链接选「复制链接」，再回到这里点「粘贴并播放」。带链接打开本页（链接里含音频地址）时也会自动载入，只需点一次播放。</div>
+    </div>
+  </section>
+
   <section class="how">
     <h2>以后每天这样听</h2>
     <p class="how-sub">三步，十秒钟开始听，全程不用下载任何文件。</p>
@@ -383,7 +396,7 @@
       <div class="step"><b><i>2</i>有新链接就粘贴</b><p>收到新的简报链接时，回到本页上方点「粘贴并播放」—— 链接一进来就在线播放，不下载文件。</p></div>
       <div class="step"><b><i>3</i>没链接就读文字</b><p>只有文字版简报时，把英文全文粘进「文字朗读」，逐句朗读还能点句跟读。洗漱、吃饭、路上都能听。</p></div>
     </div>
-    <p class="note">说明：文字朗读用的是你手机 / 电脑自带的朗读声音，不需要下载任何文件，也不会把文字上传到别处。声音列表里如果有英文声音，优先选英文声音，读英语会更自然；语速建议先用 0.95×，听熟了再加快。</p>
+    <p class="note">说明：文字朗读用的是你手机 / 电脑自带的朗读声音，不需要下载任何文件，也不会把文字上传到别处。声音列表里只列英文声音，读英语才自然；如果你的设备上没有英文声音，逐句朗读不会拿中文声音硬读英文（那样发音会很怪），这时请直接听页面上方的大红按钮音频版，或者去手机设置 → 辅助功能 → 朗读内容 → 声音 → 英语，下一个英文声音再来试。语速建议先用 0.95×，听熟了再加快；音调默认 0.9（比原来低一点），觉得尖或闷可以在下面播放器里换低音 / 默认 / 标准。</p>
   </section>
 </div>
 
@@ -409,6 +422,11 @@
         <button type="button" data-rate="0.95" aria-pressed="true">0.95×</button>
         <button type="button" data-rate="1.1">1.1×</button>
         <button type="button" data-rate="1.25">1.25×</button>
+      </div>
+      <div class="pitches" role="group" aria-label="音调">
+        <button type="button" data-pitch="0.8">低音</button>
+        <button type="button" data-pitch="0.9" aria-pressed="true">默认</button>
+        <button type="button" data-pitch="1">标准</button>
       </div>
     </div>
   </div>
@@ -453,6 +471,7 @@
   var idx = 0;
   var playing = false;
   var rate = 0.95;
+  var pitch = 0.9;
   var voices = [];
 
   function splitSentences(text){
@@ -510,30 +529,73 @@
     voices = synth.getVoices()||[];
     var sel=$("voiceSel");
     sel.innerHTML="";
-    if(!voices.length){ sel.innerHTML='<option>默认声音</option>'; return; }
-    var sorted = voices.slice().sort(function(a,b){
-      function score(v){ var s=0; if(/^en/i.test(v.lang)) s+=3; if(/aria/i.test(v.name)) s+=5; if(/en[-_]US/i.test(v.lang)) s+=1; return -s; }
+    if(!voices.length){ sel.innerHTML='<option>正在加载声音…</option>'; updateVoiceNote(); return; }
+    // Only English voices are offered: reading English with a Chinese
+    // system voice sounds wrong, so a non-English voice is never used.
+    var enVoices = voices.filter(function(v){ return /^en/i.test(v.lang||""); });
+    if(!enVoices.length){ sel.innerHTML='<option>无英文声音</option>'; updateVoiceNote(); return; }
+    var sorted = enVoices.slice().sort(function(a,b){
+      function score(v){ var s=0; if(/aria/i.test(v.name)) s+=5; if(/en[-_]US/i.test(v.lang)) s+=2; if(/Samantha/i.test(v.name)) s+=1; return -s; }
       return score(a)-score(b);
     });
     sorted.forEach(function(v,i){
       var o=document.createElement("option");
       o.value=v.name+"||"+v.lang;
-      o.textContent=(/^en/i.test(v.lang)?"EN · ":"")+v.name;
+      o.textContent=v.name+" · "+v.lang;
       sel.appendChild(o);
     });
+    updateVoiceNote();
   }
   if(synth){ loadVoices(); if(typeof synth.onvoiceschanged!=="undefined") synth.onvoiceschanged=loadVoices; }
+
+  // Wait until the device has actually exposed its voices (on iOS /
+  // WeChat the list is often still empty right after page load), then
+  // run cb(true). Gives up after ~2.5s and reports cb(false).
+  function ensureVoices(cb){
+    if(!synth){ cb(false); return; }
+    loadVoices();
+    if(voices.length){ cb(true); return; }
+    var done=false;
+    var to=setTimeout(function(){ if(done) return; done=true; loadVoices(); cb(voices.length>0); }, 2500);
+    var prev=synth.onvoiceschanged;
+    synth.onvoiceschanged=function(){
+      loadVoices();
+      if(voices.length && !done){ done=true; clearTimeout(to); synth.onvoiceschanged=prev; cb(true); }
+    };
+  }
+  // Show which voice will read, or a warning when no English voice exists.
+  function updateVoiceNote(){
+    var note=$("voiceNote");
+    if(!note) return;
+    if(!synth){ note.textContent="这台设备不支持文字朗读，请直接听页面上方的大红按钮音频版。"; note.classList.add("warn"); return; }
+    if(!voices.length){
+      note.textContent="正在检测本机朗读声音……如果一直没有，点页面上方的大红按钮听音频版。";
+      note.classList.remove("warn");
+      return;
+    }
+    var v=pickVoice();
+    if(!v){
+      note.textContent="注意：这台设备没有英文朗读声音，用中文声音读英文会很怪——这就是刚才发音奇怪的原因。想听标准发音，点页面上方的大红按钮听音频版；或者去手机设置 → 辅助功能 → 朗读内容 → 声音 → 英语，下一个英文声音再来试。";
+      note.classList.add("warn");
+      return;
+    }
+    note.textContent="当前朗读声音："+v.name+"（"+v.lang+"）· 读英语。觉得不对可以在播放器里换一个英文声音。";
+    note.classList.remove("warn");
+  }
 
   function pickVoice(){
     if(!voices.length) return null;
     var sel=$("voiceSel");
     if(sel && sel.value){
       var parts=sel.value.split("||");
-      for(var i=0;i<voices.length;i++){ if(voices[i].name===parts[0] && voices[i].lang===parts[1]) return voices[i]; }
+      for(var i=0;i<voices.length;i++){ if(voices[i].name===parts[0] && voices[i].lang===parts[1] && /^en/i.test(voices[i].lang||"")) return voices[i]; }
     }
     for(var j=0;j<voices.length;j++){ if(/aria/i.test(voices[j].name)) return voices[j]; }
-    for(var k=0;k<voices.length;k++){ if(/^en/i.test(voices[k].lang)) return voices[k]; }
-    return voices[0];
+    for(var k=0;k<voices.length;k++){ if(/^en/i.test(voices[k].lang||"")) return voices[k]; }
+    // No English voice on this device: return null instead of falling
+    // back to the system default (usually a Chinese voice), which would
+    // read English with Chinese pronunciation.
+    return null;
   }
   function isPlayingNow(){
     return mode==="audio" ? !$("audioEl").paused && !$("audioEl").ended : playing;
@@ -550,20 +612,37 @@
   function speakCurrent(){
     if(!synth){ $("nowTitle").textContent="这台设备不支持文字朗读，请改用「音频链接」方式"; return; }
     if(idx>=sentences.length){ stopTTS(); $("nowTitle").textContent="已听完 · 点播放可重听"; return; }
-    synth.cancel();
-    var u = new SpeechSynthesisUtterance(sentences[idx]);
-    var v = pickVoice();
-    if(v){ u.voice=v; u.lang=v.lang; } else { u.lang="en-US"; }
-    u.rate=rate; u.pitch=1;
-    u.onstart=function(){ playing=true; renderSentences(); highlightActive(); updatePlayIcon(); $("nowTitle").textContent="正在朗读 · 第 "+(idx+1)+" 句"; $("heroTitle").textContent="正在朗读 · 第 "+(idx+1)+" / "+sentences.length+" 句"; };
-    u.onend=function(){
+    // Wait for the voice list first: speaking before it loads makes the
+    // browser fall back to the system default voice (Chinese on a
+    // Chinese phone), which is what made the pronunciation sound odd.
+    ensureVoices(function(ok){
       if(!playing) return;
-      idx++;
-      if(idx<sentences.length){ speakCurrent(); }
-      else { playing=false; idx=0; renderSentences(); updatePlayIcon(); $("nowTitle").textContent="已听完 · 点播放可重听"; $("heroTitle").textContent="已听完 · 点大按钮可重听"; $("progressBar").style.width="100%"; }
-    };
-    u.onerror=function(){};
-    synth.speak(u);
+      var v = ok ? pickVoice() : null;
+      if(!v){
+        playing=false;
+        updateVoiceNote();
+        renderSentences(); updatePlayIcon();
+        $("nowTitle").textContent="没有可用的英文朗读声音，已停止";
+        $("heroTitle").textContent="这台设备没有英文朗读声音 · 请听上方音频版";
+        return;
+      }
+      updateVoiceNote();
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(sentences[idx]);
+      u.voice=v; u.lang=(v.lang && /^en/i.test(v.lang)) ? v.lang : "en-US";
+      u.rate=rate; u.pitch=pitch;
+      u.onstart=function(){ playing=true; renderSentences(); highlightActive(); updatePlayIcon(); $("nowTitle").textContent="正在朗读 · 第 "+(idx+1)+" 句"; $("heroTitle").textContent="正在朗读 · 第 "+(idx+1)+" / "+sentences.length+" 句"; };
+      u.onend=function(){
+        if(!playing) return;
+        idx++;
+        if(idx<sentences.length){ speakCurrent(); }
+        else { playing=false; idx=0; renderSentences(); updatePlayIcon(); $("nowTitle").textContent="已听完 · 点播放可重听"; $("heroTitle").textContent="已听完 · 点大按钮可重听"; $("progressBar").style.width="100%"; }
+      };
+      u.onerror=function(){};
+      // iOS drops an utterance spoken in the same tick as cancel(), so
+      // speak a moment later (and only if still playing).
+      setTimeout(function(){ if(!playing) return; try{ synth.speak(u); }catch(e){} }, 60);
+    });
   }
   function highlightActive(){
     var els=document.querySelectorAll(".sent");
@@ -617,7 +696,7 @@
   $("btnStop").addEventListener("click", function(){
     if(mode==="audio"){ var a=$("audioEl"); a.pause(); a.currentTime=0; updatePlayIcon(); return; }
     idx=0; stopTTS();
-    $("heroTitle").textContent="最新一期（11月29日）已备好，点一下就开播";
+    $("heroTitle").textContent="最新一期（11月29日晚间）已备好，点一下就开播";
   });
   $("btnPrev").addEventListener("click", function(){
     if(mode==="audio"){ var a=$("audioEl"); a.currentTime=Math.max(0,a.currentTime-15); return; }
@@ -637,7 +716,15 @@
       if(playing && mode==="text"){ speakCurrent(); }
     });
   });
-  $("voiceSel").addEventListener("change", function(){ if(playing && mode==="text") speakCurrent(); });
+  document.querySelectorAll(".pitches button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".pitches button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      pitch=parseFloat(b.getAttribute("data-pitch"))||0.9;
+      if(playing && mode==="text"){ speakCurrent(); }
+    });
+  });
+  $("voiceSel").addEventListener("change", function(){ updateVoiceNote(); if(playing && mode==="text") speakCurrent(); });
 
   $("btnSample").addEventListener("click", function(){
     $("inputText").value="Good morning, and welcome to your online news briefing. You no longer need to download an audio file to listen. This page is ready the moment you open it, so just press the big play button below and the briefing will start reading aloud. While it plays, each sentence is highlighted in order, so you can follow the text, check new words, and practise listening at the same time. If one sentence is too fast, tap it to hear it again, or slow the speed down to zero point eight five. If you are in a hurry, speed it up a little and still catch every key point. You can pause at any time, lock your phone, and continue listening on your way to school, during breakfast, or before you go to sleep. Every day, when the new briefing arrives, simply replace this text with the full English briefing for that day, press play once, and listen online with no download and no extra steps. That is all you need to do. Now try it: press play, listen to the end, and notice how much easier it is than finding and downloading a file.";
@@ -652,7 +739,7 @@
   var heroUrl=$("heroUrl"), linkStatus=$("linkStatus");
   // Built-in archive: the Nov 29 briefing audio (cloud link, streams in-page).
   // The big play buttons load it on first tap — no autoplay attempt on open.
-  var pendingUrl="news-briefing-2026-11-29.mp3";
+  var pendingUrl="news-briefing-evening-2026-11-29.mp3";
   function setLinkStatus(html){ if(linkStatus) linkStatus.innerHTML=html; }
   function syncUrlInputs(srcEl, val){
     if(srcEl!==heroUrl) heroUrl.value=val;
@@ -682,6 +769,9 @@
     if(audioEl.src && !audioEl.paused){ audioEl.pause(); return; }
     if(audioEl.src && audioEl.paused){ if(mode!=="audio") setMode("audio"); audioEl.play().catch(function(){}); return; }
     var pu=pendingUrl; pendingUrl=""; loadAudioUrl(pu, true, null);
+  });
+  $("archPlay1").addEventListener("click", function(){
+    loadAudioUrl("news-briefing-2026-11-29.mp3", true, null);
   });
   $("btnLoadAudio").addEventListener("click", function(){
     var url=($("audioUrl").value||"").trim();
