@@ -274,14 +274,14 @@
       <span class="hero-live"><i></i>在线播放 · 无需下载</span>
     </div>
     <div class="hero-date"><span id="heroDate">—月—日</span><small id="heroWk">星期—</small></div>
-    <p class="hero-status" id="heroStatus">打开就能听：<strong>点下面的大红按钮，直接播放最新一期（12月1日晚间）简报</strong>。文字朗读就在下面，打开就能逐句高亮跟读；往期在下方「简报存档」里按日期排好。</p>
+    <p class="hero-status" id="heroStatus">打开就能听：<strong>点下面的大红按钮，直接播放最新一期（12月2日早间）简报</strong>。文字朗读就在下面，打开就能逐句高亮跟读；往期在下方「简报存档」里按日期排好。</p>
     <div class="hero-main">
       <button class="hero-play" id="heroPlay" type="button" aria-label="播放今日简报">
         <svg id="heroIconPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
         <svg id="heroIconPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="hidden"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
       </button>
       <div class="hero-meta">
-        <div class="t" id="heroTitle">最新一期（12月1日晚间）已备好，点一下就开播</div>
+        <div class="t" id="heroTitle">最新一期（12月2日早间）已备好，点一下就开播</div>
         <div class="s" id="heroMeta">英文音频版 · 在线播放 · 可暂停、调语速、锁屏继续听</div>
       </div>
     </div>
@@ -350,6 +350,14 @@
       </div>
     </div>
     <div class="card-body">
+      <div class="arch-item">
+        <div class="arch-date"><b>2</b><span>12月 · 周三</span></div>
+        <div class="arch-info">
+          <div class="t">12月2日早间新闻简报</div>
+          <div class="s">英文音频版 · 在线流式播放 · 13 条</div>
+        </div>
+        <button class="arch-play" id="archPlay6" type="button" aria-label="播放12月2日早间简报">▶ 播放</button>
+      </div>
       <div class="arch-item">
         <div class="arch-date"><b>1</b><span>12月 · 周二</span></div>
         <div class="arch-info">
@@ -771,7 +779,7 @@
   var heroUrl=$("heroUrl"), linkStatus=$("linkStatus");
   // Built-in archive: the Nov 30 evening briefing audio (cloud link, streams in-page).
   // The big play buttons load it on first tap — no autoplay attempt on open.
-  var pendingUrl="news-briefing-evening-2026-12-01.mp3";
+  var pendingUrl="news-briefing-2026-12-02.mp3";
   function setLinkStatus(html){ if(linkStatus) linkStatus.innerHTML=html; }
   function syncUrlInputs(srcEl, val){
     if(srcEl!==heroUrl) heroUrl.value=val;
@@ -814,6 +822,9 @@
   });
   $("archPlay5").addEventListener("click", function(){
     loadAudioUrl("news-briefing-evening-2026-12-01.mp3", true, null);
+  });
+  $("archPlay6").addEventListener("click", function(){
+    loadAudioUrl("news-briefing-2026-12-02.mp3", true, null);
   });
   $("btnLoadAudio").addEventListener("click", function(){
     var url=($("audioUrl").value||"").trim();
